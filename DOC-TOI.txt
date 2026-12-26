@@ -1,0 +1,6 @@
+DAO CAU CA (Windows 64-bit)
+1. Giai nen ca file zip (Extract All).
+2. Bam dup 1-CHOI-GAME.bat
+3. Muon ban be vo: bam dup them 2-MOI-BAN-BE.bat, gui link trycloudflare.com
+Neu Windows canh bao: More info > Run anyway.
+Du lieu game nam trong thu muc data.

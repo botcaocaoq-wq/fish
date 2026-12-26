@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Đảo Câu Cá</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="flash"></div>
+
+<form id="login">
+  <h1>🎣 Đảo Câu Cá</h1>
+  <input id="name" placeholder="Tên của bạn" maxlength="16" autocomplete="off" required>
+  <input id="pass" type="password" placeholder="Mật khẩu admin (nếu server có đặt)">
+  <button>Vào chơi</button>
+  <p id="loginError"></p>
+</form>
+
+<div id="hud" hidden>
+  <div id="top">
+    <span class="chip">💰 <b id="money">0</b></span>
+    <span class="chip" id="weatherChip"></span>
+    <span class="chip" id="timeChip"></span>
+    <span class="chip" id="placeChip"></span>
+  </div>
+  <nav id="menu">
+    <button data-panel="bag">🎒 Túi cá</button>
+    <button data-panel="shop">🛒 Cửa hàng</button>
+    <button data-panel="custom">🎨 Chỉnh cần</button>
+    <button id="openBuilder">🧱 Xưởng khối</button>
+    <button data-panel="map">🗺️ Đảo</button>
+    <button data-panel="dex">📖 Sổ cá</button>
+    <button data-panel="admin" id="adminBtn" hidden>👑 Admin</button>
+  </nav>
+  <aside id="panel" hidden><header><h2 id="panelTitle"></h2><button id="panelClose">✕</button></header><div id="panelBody"></div></aside>
+  <div id="chat"><div id="log"></div><form id="chatForm"><input id="chatInput" placeholder="Enter để chat" maxlength="160" autocomplete="off"></form></div>
+  <div id="hint">WASD đi (ra biển tự lên thuyền) · Kéo chuột xoay · Lăn chuột zoom · Click mặt nước hoặc F để quăng cần</div>
+  <div id="toast"></div>
+  <div id="bite" hidden>❗</div>
+
+  <div id="mini" hidden>
+    <div class="prog"><i id="miniProg"></i></div>
+    <div class="deco"><i></i></div>
+    <div class="track"><div id="miniBar"></div><div id="miniFish">🐟</div></div>
+    <p>Giữ chuột / Space để đẩy thanh lên</p>
+  </div>
+
+  <div id="catch" hidden></div>
+  <div id="touch"><div id="stick"><i></i></div><button id="castBtn">🎣</button></div>
+</div>
+
+<div id="builder" hidden></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
